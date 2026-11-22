@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.1]
+
+### Fixed
+- `/model TEXT`: an exact (case-insensitive) model name now wins over substring matches, so models whose names are substrings of other models can be selected.
+
 ## [0.9.0]
 
 ### Added
