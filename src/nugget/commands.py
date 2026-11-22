@@ -277,7 +277,9 @@ def dispatch(raw: str, ctx: CommandContext) -> str | None:
         except Exception as e:
             display.print_error(f"Could not list models: {e}")
             return None
-        matches = [m for m in models if arg.lower() in m.lower()]
+        matches = [m for m in models if arg.lower() == m.lower()]
+        if not matches:
+            matches = [m for m in models if arg.lower() in m.lower()]
         if not matches:
             display.print_error(f"No models matching {arg!r}.")
         elif len(matches) > 1:
